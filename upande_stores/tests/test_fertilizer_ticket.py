@@ -2,7 +2,7 @@ import unittest
 
 import frappe
 
-from upande_production.production.logic.fertilizer import (
+from upande_stores.fertilizer import (
 	app_week,
 	approver_problem,
 	authorizer_problem,
@@ -97,7 +97,7 @@ class TestHodTransitionCondition(unittest.TestCase):
 	HODS = {("Production - MO", "prod.hod@x")}
 
 	def _shows_for(self, user, department="Production - MO", hods=None):
-		from upande_production.production.logic.fertilizer_workflow import BY_DEPARTMENT_HOD, _PLAIN_HOD_CONDITION
+		from upande_stores.fertilizer_workflow import BY_DEPARTMENT_HOD, _PLAIN_HOD_CONDITION
 
 		hods = self.HODS if hods is None else hods
 
@@ -121,3 +121,36 @@ class TestHodTransitionCondition(unittest.TestCase):
 
 	def test_any_hod_sees_it_while_the_department_has_none_marked(self):
 		self.assertTrue(self._shows_for("other.hod@x", department="Irrigation - MO"))
+
+
+class TestSubmitRouteSplit(unittest.TestCase):
+	"""install() splits each Material Issue submit route into a fertilizer and a non-fertilizer one."""
+
+	def test_plain_route(self):
+		from upande_stores.fertilizer_workflow import split_submit_condition
+
+		non_fert, fert = split_submit_condition('doc.material_request_type == "Material Issue"')
+		self.assertEqual(non_fert, 'doc.material_request_type == "Material Issue" and not doc.production_is_fertilizer_request')
+		self.assertEqual(fert, 'doc.material_request_type == "Material Issue" and doc.production_is_fertilizer_request')
+
+	def test_route_wrapped_by_department_routing(self):
+		from upande_stores.fertilizer_workflow import split_submit_condition
+
+		wrapped = '(doc.material_request_type == "Material Issue") and not doc.get("custom_department_routing")'
+		non_fert, fert = split_submit_condition(wrapped)
+		self.assertEqual(
+			non_fert,
+			'(doc.material_request_type == "Material Issue" and not doc.production_is_fertilizer_request) and not doc.get("custom_department_routing")',
+		)
+		self.assertEqual(
+			fert,
+			'(doc.material_request_type == "Material Issue" and doc.production_is_fertilizer_request) and not doc.get("custom_department_routing")',
+		)
+
+	def test_routes_it_will_not_touch(self):
+		from upande_stores.fertilizer_workflow import split_submit_condition
+
+		self.assertIsNone(split_submit_condition('doc.material_request_type == "Purchase"'))
+		self.assertIsNone(split_submit_condition('doc.material_request_type == "Material Issue" and not doc.production_is_fertilizer_request'))
+		self.assertIsNone(split_submit_condition('doc.material_request_type == "Material Issue" or doc.x'))
+		self.assertIsNone(split_submit_condition(None))

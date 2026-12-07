@@ -21,7 +21,6 @@ import frappe
 from frappe import _
 from frappe.utils import cint, flt, getdate, now_datetime, nowdate
 
-from upande_production.production.logic.weeks import iso_of
 
 FERTILIZER_ROOT_GROUP = "Fertilizer"
 REQUEST_TYPE = "Material Issue"
@@ -77,7 +76,7 @@ TICK_GROUPS = (
 
 def app_week(transaction_date) -> int:
 	"""ISO week number printed as 'App Week No' on the ticket."""
-	return iso_of(transaction_date)[1] if transaction_date else 0
+	return getdate(transaction_date).isocalendar()[1] if transaction_date else 0
 
 
 def rate_per_ha(qty, area_ha) -> float:

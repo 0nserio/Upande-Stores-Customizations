@@ -1,0 +1,32 @@
+[project]
+name = "upande_stores"
+authors = [
+    { name = "Upande" }
+]
+description = "Stores customizations for Upande ERPNext sites: Fertilizer Application ticket (MOLFM27) on Material Request"
+requires-python = ">=3.10"
+readme = "README.md"
+license = { text = "MIT" }
+dynamic = ["version"]
+dependencies = [
+    # "frappe~=16.0.0" # Installed and managed by bench.
+]
+
+[build-system]
+requires = ["flit_core >=3.4,<4"]
+build-backend = "flit_core.buildapi"
+
+[tool.bench.frappe-dependencies]
+frappe = ">=16.0.0,<17.0.0"
+erpnext = ">=16.0.0,<17.0.0"
+
+[tool.ruff]
+line-length = 110
+
+[tool.ruff.lint]
+select = ["F", "E", "W", "I", "UP", "B", "RUF"]
+ignore = ["E501", "W191", "E101", "B904", "UP030", "UP031", "UP032", "F401"]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "tab"

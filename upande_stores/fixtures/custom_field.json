@@ -9,7 +9,7 @@
   "insert_after": "amended_from",
   "label": "Is Fertilizer Requisition",
   "modified": "2026-11-25 14:00:00.000000",
-  "module": "Production",
+  "module": "Upande Stores",
   "name": "Material Request-production_is_fertilizer_request",
   "no_copy": 1,
   "read_only": 1
@@ -25,7 +25,7 @@
   "insert_after": "production_is_fertilizer_request",
   "label": "Fertilizer Application (MOLFM27)",
   "modified": "2026-11-25 14:00:00.000000",
-  "module": "Production",
+  "module": "Upande Stores",
   "name": "Material Request-production_fa_section"
  },
  {
@@ -38,7 +38,7 @@
   "label": "Block",
   "mandatory_depends_on": "eval:doc.production_is_fertilizer_request",
   "modified": "2026-11-25 12:00:00.000000",
-  "module": "Production",
+  "module": "Upande Stores",
   "name": "Material Request-production_fa_block",
   "options": "Production Unit"
  },
@@ -51,7 +51,7 @@
   "insert_after": "production_fa_block",
   "label": "Farm",
   "modified": "2026-11-25 12:00:00.000000",
-  "module": "Production",
+  "module": "Upande Stores",
   "name": "Material Request-production_fa_farm",
   "options": "Farm",
   "read_only": 1
@@ -65,7 +65,7 @@
   "label": "Location",
   "mandatory_depends_on": "eval:doc.production_is_fertilizer_request",
   "modified": "2026-11-26 11:00:00.000000",
-  "module": "Production",
+  "module": "Upande Stores",
   "name": "Material Request-production_fa_location"
  },
  {
@@ -78,7 +78,7 @@
   "label": "Department Responsible",
   "mandatory_depends_on": "eval:doc.production_is_fertilizer_request",
   "modified": "2026-11-26 10:00:00.000000",
-  "module": "Production",
+  "module": "Upande Stores",
   "name": "Material Request-production_fa_department",
   "options": "Department"
  },
@@ -89,7 +89,7 @@
   "fieldtype": "Column Break",
   "insert_after": "production_fa_department",
   "modified": "2026-11-26 10:00:00.000000",
-  "module": "Production",
+  "module": "Upande Stores",
   "name": "Material Request-production_fa_cb1"
  },
  {
@@ -103,7 +103,7 @@
   "label": "Area (ha)",
   "mandatory_depends_on": "eval:doc.production_is_fertilizer_request",
   "modified": "2026-11-26 11:00:00.000000",
-  "module": "Production",
+  "module": "Upande Stores",
   "name": "Material Request-production_fa_area_ha",
   "precision": "4"
  },
@@ -116,7 +116,7 @@
   "insert_after": "production_fa_area_ha",
   "label": "Crop",
   "modified": "2026-11-25 12:00:00.000000",
-  "module": "Production",
+  "module": "Upande Stores",
   "name": "Material Request-production_fa_crop",
   "options": "Production Crop",
   "read_only": 1
@@ -130,7 +130,7 @@
   "label": "Crop Stage",
   "mandatory_depends_on": "eval:doc.production_is_fertilizer_request",
   "modified": "2026-11-26 11:00:00.000000",
-  "module": "Production",
+  "module": "Upande Stores",
   "name": "Material Request-production_fa_crop_stage"
  },
  {
@@ -140,7 +140,7 @@
   "fieldtype": "Column Break",
   "insert_after": "production_fa_crop_stage",
   "modified": "2026-11-25 12:00:00.000000",
-  "module": "Production",
+  "module": "Upande Stores",
   "name": "Material Request-production_fa_cb2"
  },
  {
@@ -152,7 +152,7 @@
   "insert_after": "production_fa_cb2",
   "label": "App Week No",
   "modified": "2026-11-25 12:00:00.000000",
-  "module": "Production",
+  "module": "Upande Stores",
   "name": "Material Request-production_fa_app_week",
   "read_only": 1
  },
@@ -166,7 +166,7 @@
   "label": "Operator",
   "mandatory_depends_on": "eval:doc.production_is_fertilizer_request",
   "modified": "2026-11-26 12:00:00.000000",
-  "module": "Production",
+  "module": "Upande Stores",
   "name": "Material Request-production_fa_operator",
   "options": "Employee"
  },
@@ -179,7 +179,7 @@
   "insert_after": "production_fa_operator",
   "label": "Operator Name",
   "modified": "2026-11-25 12:00:00.000000",
-  "module": "Production",
+  "module": "Upande Stores",
   "name": "Material Request-production_fa_operator_name",
   "read_only": 1
  },
@@ -194,7 +194,7 @@
   "insert_after": "production_fa_operator_name",
   "label": "Equipment, Method and Type (tick at least one in each)",
   "modified": "2026-11-26 11:00:00.000000",
-  "module": "Production",
+  "module": "Upande Stores",
   "name": "Material Request-production_fa_ticks_section"
  },
  {
@@ -206,7 +206,7 @@
   "insert_after": "production_fa_ticks_section",
   "label": "Equipment / Machinery Used *",
   "modified": "2026-11-26 11:00:00.000000",
-  "module": "Production",
+  "module": "Upande Stores",
   "name": "Material Request-production_fa_eq_heading"
  },
  {
@@ -218,7 +218,7 @@
   "insert_after": "production_fa_eq_heading",
   "label": "Graduated container",
   "modified": "2026-11-25 12:00:00.000000",
-  "module": "Production",
+  "module": "Upande Stores",
   "name": "Material Request-production_fa_eq_graduated_container"
  },
  {
@@ -230,7 +230,7 @@
   "insert_after": "production_fa_eq_graduated_container",
   "label": "Knapsack",
   "modified": "2026-11-25 12:00:00.000000",
-  "module": "Production",
+  "module": "Upande Stores",
   "name": "Material Request-production_fa_eq_knapsack"
  },
  {
@@ -242,7 +242,7 @@
   "insert_after": "production_fa_eq_knapsack",
   "label": "Injector Pump",
   "modified": "2026-11-25 12:00:00.000000",
-  "module": "Production",
+  "module": "Upande Stores",
   "name": "Material Request-production_fa_eq_injector_pump"
  },
  {
@@ -254,7 +254,7 @@
   "insert_after": "production_fa_eq_injector_pump",
   "label": "Others",
   "modified": "2026-11-25 12:00:00.000000",
-  "module": "Production",
+  "module": "Upande Stores",
   "name": "Material Request-production_fa_eq_others"
  },
  {
@@ -267,7 +267,7 @@
   "label": "Other Equipment",
   "mandatory_depends_on": "eval:doc.production_fa_eq_others",
   "modified": "2026-11-25 12:00:00.000000",
-  "module": "Production",
+  "module": "Upande Stores",
   "name": "Material Request-production_fa_eq_others_detail"
  },
  {
@@ -277,7 +277,7 @@
   "fieldtype": "Column Break",
   "insert_after": "production_fa_eq_others_detail",
   "modified": "2026-11-25 12:00:00.000000",
-  "module": "Production",
+  "module": "Upande Stores",
   "name": "Material Request-production_fa_cb3"
  },
  {
@@ -289,7 +289,7 @@
   "insert_after": "production_fa_cb3",
   "label": "Method of Application *",
   "modified": "2026-11-26 11:00:00.000000",
-  "module": "Production",
+  "module": "Upande Stores",
   "name": "Material Request-production_fa_m_heading"
  },
  {
@@ -301,7 +301,7 @@
   "insert_after": "production_fa_m_heading",
   "label": "Broadcasting",
   "modified": "2026-11-25 12:00:00.000000",
-  "module": "Production",
+  "module": "Upande Stores",
   "name": "Material Request-production_fa_m_broadcasting"
  },
  {
@@ -313,7 +313,7 @@
   "insert_after": "production_fa_m_broadcasting",
   "label": "Drilling",
   "modified": "2026-11-25 12:00:00.000000",
-  "module": "Production",
+  "module": "Upande Stores",
   "name": "Material Request-production_fa_m_drilling"
  },
  {
@@ -325,7 +325,7 @@
   "insert_after": "production_fa_m_drilling",
   "label": "Spraying (foliar)",
   "modified": "2026-11-25 12:00:00.000000",
-  "module": "Production",
+  "module": "Upande Stores",
   "name": "Material Request-production_fa_m_foliar"
  },
  {
@@ -337,7 +337,7 @@
   "insert_after": "production_fa_m_foliar",
   "label": "Fertigation",
   "modified": "2026-11-25 12:00:00.000000",
-  "module": "Production",
+  "module": "Upande Stores",
   "name": "Material Request-production_fa_m_fertigation"
  },
  {
@@ -349,7 +349,7 @@
   "insert_after": "production_fa_m_fertigation",
   "label": "Banding",
   "modified": "2026-11-25 12:00:00.000000",
-  "module": "Production",
+  "module": "Upande Stores",
   "name": "Material Request-production_fa_m_banding"
  },
  {
@@ -359,7 +359,7 @@
   "fieldtype": "Column Break",
   "insert_after": "production_fa_m_banding",
   "modified": "2026-11-25 12:00:00.000000",
-  "module": "Production",
+  "module": "Upande Stores",
   "name": "Material Request-production_fa_cb4"
  },
  {
@@ -371,7 +371,7 @@
   "insert_after": "production_fa_cb4",
   "label": "Type of Application *",
   "modified": "2026-11-26 11:00:00.000000",
-  "module": "Production",
+  "module": "Upande Stores",
   "name": "Material Request-production_fa_t_heading"
  },
  {
@@ -383,7 +383,7 @@
   "insert_after": "production_fa_t_heading",
   "label": "Base dressing",
   "modified": "2026-11-25 12:00:00.000000",
-  "module": "Production",
+  "module": "Upande Stores",
   "name": "Material Request-production_fa_t_base_dressing"
  },
  {
@@ -395,7 +395,7 @@
   "insert_after": "production_fa_t_base_dressing",
   "label": "Top dressing",
   "modified": "2026-11-25 12:00:00.000000",
-  "module": "Production",
+  "module": "Upande Stores",
   "name": "Material Request-production_fa_t_top_dressing"
  },
  {
@@ -407,7 +407,7 @@
   "insert_after": "production_fa_t_top_dressing",
   "label": "Marking",
   "modified": "2026-11-25 12:00:00.000000",
-  "module": "Production",
+  "module": "Upande Stores",
   "name": "Material Request-production_fa_t_marking"
  },
  {
@@ -421,7 +421,7 @@
   "insert_after": "production_fa_t_marking",
   "label": "Sign-off",
   "modified": "2026-11-25 14:00:00.000000",
-  "module": "Production",
+  "module": "Upande Stores",
   "name": "Material Request-production_fa_signoff_section"
  },
  {
@@ -433,7 +433,7 @@
   "insert_after": "production_fa_signoff_section",
   "label": "Prepared by",
   "modified": "2026-11-25 12:00:00.000000",
-  "module": "Production",
+  "module": "Upande Stores",
   "name": "Material Request-production_fa_prepared_by",
   "no_copy": 1,
   "options": "User",
@@ -448,7 +448,7 @@
   "insert_after": "production_fa_prepared_by",
   "label": "Prepared on",
   "modified": "2026-11-25 12:00:00.000000",
-  "module": "Production",
+  "module": "Upande Stores",
   "name": "Material Request-production_fa_prepared_on",
   "no_copy": 1,
   "read_only": 1
@@ -462,7 +462,7 @@
   "insert_after": "production_fa_prepared_on",
   "label": "Technical Authorization by",
   "modified": "2026-11-25 12:00:00.000000",
-  "module": "Production",
+  "module": "Upande Stores",
   "name": "Material Request-production_fa_authorized_by",
   "no_copy": 1,
   "options": "User",
@@ -477,7 +477,7 @@
   "insert_after": "production_fa_authorized_by",
   "label": "Authorized on",
   "modified": "2026-11-25 12:00:00.000000",
-  "module": "Production",
+  "module": "Upande Stores",
   "name": "Material Request-production_fa_authorized_on",
   "no_copy": 1,
   "read_only": 1
@@ -489,7 +489,7 @@
   "fieldtype": "Column Break",
   "insert_after": "production_fa_authorized_on",
   "modified": "2026-11-25 12:00:00.000000",
-  "module": "Production",
+  "module": "Upande Stores",
   "name": "Material Request-production_fa_cb5"
  },
  {
@@ -501,7 +501,7 @@
   "insert_after": "production_fa_cb5",
   "label": "Issued by (Stores)",
   "modified": "2026-11-25 12:00:00.000000",
-  "module": "Production",
+  "module": "Upande Stores",
   "name": "Material Request-production_fa_issued_by",
   "no_copy": 1,
   "options": "User",
@@ -516,7 +516,7 @@
   "insert_after": "production_fa_issued_by",
   "label": "Issued on",
   "modified": "2026-11-25 12:00:00.000000",
-  "module": "Production",
+  "module": "Upande Stores",
   "name": "Material Request-production_fa_issued_on",
   "no_copy": 1,
   "read_only": 1
@@ -530,7 +530,7 @@
   "insert_after": "production_fa_issued_on",
   "label": "Collected by (Supervisor)",
   "modified": "2026-11-25 12:00:00.000000",
-  "module": "Production",
+  "module": "Upande Stores",
   "name": "Material Request-production_fa_collected_by",
   "no_copy": 1,
   "options": "User",
@@ -545,7 +545,7 @@
   "insert_after": "production_fa_collected_by",
   "label": "Collected on",
   "modified": "2026-11-25 12:00:00.000000",
-  "module": "Production",
+  "module": "Upande Stores",
   "name": "Material Request-production_fa_collected_on",
   "no_copy": 1,
   "read_only": 1
@@ -557,7 +557,7 @@
   "fieldtype": "Column Break",
   "insert_after": "production_fa_collected_on",
   "modified": "2026-11-25 12:00:00.000000",
-  "module": "Production",
+  "module": "Upande Stores",
   "name": "Material Request-production_fa_cb6"
  },
  {
@@ -569,7 +569,7 @@
   "insert_after": "production_fa_cb6",
   "label": "Actual Date of Application",
   "modified": "2026-11-25 12:00:00.000000",
-  "module": "Production",
+  "module": "Upande Stores",
   "name": "Material Request-production_fa_application_date",
   "no_copy": 1,
   "read_only": 1
@@ -583,7 +583,7 @@
   "insert_after": "item_name",
   "label": "Fertilizer Composition",
   "modified": "2026-11-25 12:00:00.000000",
-  "module": "Production",
+  "module": "Upande Stores",
   "name": "Material Request Item-production_fertilizer_composition",
   "read_only": 1
  },
@@ -598,7 +598,7 @@
   "insert_after": "qty",
   "label": "Rate (Qty/ha)",
   "modified": "2026-11-25 12:00:00.000000",
-  "module": "Production",
+  "module": "Upande Stores",
   "name": "Material Request Item-production_rate_per_ha",
   "precision": "3",
   "read_only": 1
@@ -613,7 +613,7 @@
   "insert_after": "item_group",
   "label": "Fertilizer Composition",
   "modified": "2026-11-25 12:00:00.000000",
-  "module": "Production",
+  "module": "Upande Stores",
   "name": "Item-production_fertilizer_composition"
  }
 ]

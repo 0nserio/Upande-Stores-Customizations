@@ -2,7 +2,7 @@
 // The section shows when any items row is in the Fertilizer item group;
 // the server (production/logic/fertilizer.py) enforces the same rules on save.
 
-const FA_API = "upande_production.production.logic.fertilizer";
+const FA_API = "upande_stores.fertilizer";
 const FA_COLLECT_ROLES = [
 	"Production Supervisor",
 	"SCP Production Supervisor",
@@ -54,7 +54,7 @@ function fa_update_rates(frm) {
 
 function fa_app_week(frm) {
 	if (frm.doc.docstatus !== 0 || !frm.doc.transaction_date) return;
-	// ISO week, same as the server's iso_of()
+	// ISO week, same as the server's app_week()
 	const d = moment(frm.doc.transaction_date);
 	if (cint(frm.doc.production_fa_app_week) !== d.isoWeek()) {
 		frm.set_value("production_fa_app_week", d.isoWeek());
