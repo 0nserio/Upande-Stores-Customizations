@@ -1,1 +1,1 @@
-# Upande-Stores-customizations
+# Upande-Stores-Customizations
