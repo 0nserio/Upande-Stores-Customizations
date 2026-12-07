@@ -154,3 +154,43 @@ class TestSubmitRouteSplit(unittest.TestCase):
 		self.assertIsNone(split_submit_condition('doc.material_request_type == "Material Issue" and not doc.production_is_fertilizer_request'))
 		self.assertIsNone(split_submit_condition('doc.material_request_type == "Material Issue" or doc.x'))
 		self.assertIsNone(split_submit_condition(None))
+
+
+class TestFieldsFitTheSite(unittest.TestCase):
+	"""The ticket's fields link to Production Unit with upande_production, Location without it."""
+
+	def _fields(self, block_doctype, link_options):
+		from upande_stores.setup.fields import adapt_fields, load_rows
+
+		fields = adapt_fields(load_rows(), block_doctype, link_options)
+		return {df["fieldname"]: df for dfs in fields.values() for df in dfs}
+
+	def test_with_upande_production(self):
+		f = self._fields("Production Unit", {"farm": "Farm", "crop": "Production Crop"})
+		self.assertEqual(f["production_fa_block"]["options"], "Production Unit")
+		self.assertEqual((f["production_fa_farm"]["fieldtype"], f["production_fa_farm"]["options"]), ("Link", "Farm"))
+		self.assertEqual(f["production_fa_farm"]["fetch_from"], "production_fa_block.farm")
+		self.assertEqual((f["production_fa_crop"]["fieldtype"], f["production_fa_crop"]["options"]), ("Link", "Production Crop"))
+		self.assertEqual(f["production_fa_area_ha"]["fetch_from"], "production_fa_block.area_ha")
+
+	def test_without_upande_production(self):
+		f = self._fields("Location", {"parent_location": "Location"})
+		self.assertEqual(f["production_fa_block"]["options"], "Location")
+		self.assertEqual((f["production_fa_farm"]["fieldtype"], f["production_fa_farm"]["options"]), ("Link", "Location"))
+		self.assertEqual(f["production_fa_farm"]["fetch_from"], "production_fa_block.parent_location")
+		# Crop and Area are typed in.
+		self.assertEqual((f["production_fa_crop"]["fieldtype"], f["production_fa_crop"]["options"]), ("Data", None))
+		self.assertFalse(f["production_fa_crop"]["fetch_from"])
+		self.assertEqual(f["production_fa_crop"]["read_only"], 0)
+		self.assertFalse(f["production_fa_area_ha"]["fetch_from"])
+
+	def test_no_link_to_an_upande_production_doctype_without_it(self):
+		f = self._fields("Location", {"parent_location": "Location"})
+		links = {df["options"] for df in f.values() if df["fieldtype"] == "Link"}
+		self.assertFalse(links & {"Production Unit", "Farm", "Production Crop"}, links)
+
+	def test_all_48_fields_are_made(self):
+		from upande_stores.setup.fields import adapt_fields, load_rows
+
+		fields = adapt_fields(load_rows(), "Location", {"parent_location": "Location"})
+		self.assertEqual({dt: len(dfs) for dt, dfs in fields.items()}, {"Material Request": 45, "Material Request Item": 2, "Item": 1})

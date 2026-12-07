@@ -6,11 +6,23 @@ Right now it holds one customization: the **MOLFM27 Fertilizer Application ticke
 
 ## Requirements
 
-- Frappe and ERPNext v16
-- **upande_production** installed on the site first. Blocks are its Production Unit records. Installing this app on a site without upande_production stops with a message saying so.
-- An **Item Group named "Fertilizer"**. Items in it, or in a group under it, make a request a fertilizer requisition.
+- Frappe and ERPNext v16. No other Upande app is needed.
+- An **Item Group named "Fertilizer"**. Items in it, or in a group under it, make a request a fertilizer requisition. Without it, the app installs but stays out of the way.
 - For the HOD step: an active **Material Request workflow** with a Material Issue route from Draft (or Rejected) to *Pending Approval*, and the **HOD** role. If either is missing, the app installs anyway and prints why the step was not added.
 - Optional: the Employee field **Is HOD** (`custom_is_hod`, from upande_hr). Without it, any user with the HOD role can authorize.
+
+### Blocks
+
+The ticket is for one block. What a block is depends on the site:
+
+| Site | Block links to | Farm | Crop | Area (ha) | Cost center |
+|---|---|---|---|---|---|
+| upande_production installed | its **Production Unit** | from the block | from the block | from the block | from the block |
+| without upande_production | ERPNext **Location** (Assets) | the block's parent location | typed in | typed in | the request's own |
+
+Without upande_production, set up blocks as a Location tree, with farms as group locations and blocks inside them.
+
+This is decided when the app is first installed on a site, and it stays that way. Installing upande_production later does not move existing requests from Locations to Production Units.
 
 ## Install
 
@@ -23,7 +35,7 @@ On Frappe Cloud, add the app from this GitHub repository to the bench group, dep
 
 Install and every migrate then:
 
-- create the 48 ticket custom fields on Material Request, Material Request Item and Item
+- create or update the 48 ticket custom fields on Material Request, Material Request Item and Item (made in code, fitted to the site's blocks)
 - create the **MOLFM27 Fertilizer Advice** print format and the **Input Issuance Record** report
 - add the HOD step to the Material Request workflow, if the site is ready for it (see Requirements)
 

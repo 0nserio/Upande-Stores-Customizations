@@ -12,6 +12,23 @@ const FA_COLLECT_ROLES = [
 	"System Manager",
 ];
 
+// Blocks are Production Units or ERPNext Locations, depending on the site (blocks.py).
+let fa_block_filters = { is_group: 0 };
+let fa_block_promise = null;
+function fa_block_picker() {
+	if (!fa_block_promise) {
+		fa_block_promise = frappe
+			.call({ method: "upande_stores.blocks.block_picker" })
+			.then((r) => {
+				fa_block_filters = (r.message && r.message.filters) || fa_block_filters;
+			})
+			.catch(() => {
+				fa_block_promise = null;
+			});
+	}
+	return fa_block_promise;
+}
+
 let fa_groups_promise = null;
 function fa_groups() {
 	if (!fa_groups_promise) {
@@ -119,15 +136,14 @@ function fa_sign_off_buttons(frm) {
 
 frappe.ui.form.on("Material Request", {
 	setup(frm) {
-		frm.set_query("production_fa_block", () => ({
-			filters: { is_group: 0, status: "Active" },
-		}));
+		frm.set_query("production_fa_block", () => ({ filters: fa_block_filters }));
 		frm.set_query("production_fa_department", () => ({
 			filters: { company: frm.doc.company, is_group: 0 },
 		}));
 	},
 	onload(frm) {
 		fa_groups();
+		fa_block_picker();
 	},
 	refresh(frm) {
 		fa_sync(frm);

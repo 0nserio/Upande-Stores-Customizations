@@ -39,8 +39,19 @@ frappe.query_reports["Input Issuance Record"] = {
 			fieldname: "block",
 			label: __("Block"),
 			fieldtype: "Link",
-			options: "Production Unit",
+			// Set on load: Production Unit or Location, depending on the site (upande_stores/blocks.py).
+			options: "Location",
 			get_query: () => ({ filters: { is_group: 0 } }),
 		},
 	],
+	onload(report) {
+		frappe.call({ method: "upande_stores.blocks.block_picker" }).then((r) => {
+			const picker = r.message;
+			const filter = report.get_filter("block");
+			if (!picker || !filter) return;
+			filter.df.options = picker.doctype;
+			filter.df.get_query = () => ({ filters: picker.filters });
+			filter.refresh();
+		});
+	},
 };

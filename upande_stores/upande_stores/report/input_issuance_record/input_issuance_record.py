@@ -7,6 +7,8 @@ from frappe import _
 from frappe.utils import getdate
 from frappe.utils.nestedset import get_descendants_of
 
+from upande_stores.blocks import block_doctype
+
 
 def execute(filters=None):
 	filters = frappe._dict(filters or {})
@@ -22,7 +24,7 @@ def columns():
 		{"fieldname": "item_name", "label": _("Input Name"), "fieldtype": "Data", "width": 170},
 		{"fieldname": "item_group", "label": _("Category"), "fieldtype": "Link", "options": "Item Group", "width": 110},
 		{"fieldname": "material_request", "label": _("Ref: Allocation"), "fieldtype": "Link", "options": "Material Request", "width": 150},
-		{"fieldname": "block", "label": _("Block"), "fieldtype": "Link", "options": "Production Unit", "width": 90},
+		{"fieldname": "block", "label": _("Block"), "fieldtype": "Link", "options": block_doctype(), "width": 90},
 		{"fieldname": "authorized_by", "label": _("Authorized by"), "fieldtype": "Data", "width": 140},
 		{"fieldname": "qty", "label": _("Quantity"), "fieldtype": "Float", "width": 90},
 		{"fieldname": "uom", "label": _("UOM"), "fieldtype": "Link", "options": "UOM", "width": 60},

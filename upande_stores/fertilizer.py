@@ -21,6 +21,8 @@ import frappe
 from frappe import _
 from frappe.utils import cint, flt, getdate, now_datetime, nowdate
 
+from upande_stores.blocks import PRODUCTION_UNIT, block_details, block_doctype
+
 
 FERTILIZER_ROOT_GROUP = "Fertilizer"
 REQUEST_TYPE = "Material Issue"
@@ -195,19 +197,17 @@ def material_request_validate(doc, method=None):
 
 	block = None
 	if doc.production_fa_block:
-		block = frappe.db.get_value(
-			"Production Unit",
-			doc.production_fa_block,
-			["is_group", "farm", "crop", "area_ha", "cost_center"],
-			as_dict=True,
-		)
+		block = block_details(doc.production_fa_block)
 		if not block:
 			frappe.throw(_("Block {0} does not exist.").format(doc.production_fa_block))
-		if cint(block.is_group):
+		if block.is_group:
 			frappe.throw(_("{0} is a group. Pick a single block.").format(doc.production_fa_block))
-		doc.production_fa_farm = block.farm
-		doc.production_fa_crop = block.crop
-		if flt(doc.production_fa_area_ha) <= 0:
+		# What the block knows overrides the form; what it does not know stays as typed.
+		if block.farm:
+			doc.production_fa_farm = block.farm
+		if block.crop:
+			doc.production_fa_crop = block.crop
+		if flt(doc.production_fa_area_ha) <= 0 and block.area_ha:
 			doc.production_fa_area_ha = block.area_ha
 
 	errors = ticket_errors(doc, _row_groups(doc), groups)
@@ -297,7 +297,8 @@ def stock_entry_validate(doc, method=None):
 	requests = _fertilizer_requests(doc)
 	if not requests:
 		return
-	has_unit = frappe.get_meta("Stock Entry Detail").has_field("production_unit")
+	# upande_production's own column on Stock Entry rows; only filled when blocks are its Production Units.
+	has_unit = block_doctype() == PRODUCTION_UNIT and frappe.get_meta("Stock Entry Detail").has_field("production_unit")
 	for row in doc.items:
 		mr = requests.get(row.get("material_request"))
 		if not mr or not mr.production_fa_block:
@@ -305,7 +306,9 @@ def stock_entry_validate(doc, method=None):
 		if has_unit:
 			row.production_unit = mr.production_fa_block
 		if not row.cost_center:
-			row.cost_center = frappe.db.get_value("Production Unit", mr.production_fa_block, "cost_center")
+			block = block_details(mr.production_fa_block)
+			if block and block.cost_center:
+				row.cost_center = block.cost_center
 
 
 def stock_entry_on_submit(doc, method=None):
